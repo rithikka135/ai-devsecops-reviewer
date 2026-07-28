@@ -33,7 +33,7 @@ jobs:
 
       - name: Run AI Reviewer Script
         env:
-          AI_API_KEY: ${{ secrets.devops }}   <--- UPDATED HERE
+          AI_API_KEY: ${{ secrets.DEVOPS }}   <--- UPDATED HERE
           CODE_DIFF: ${{ env.DIFF_CONTENT }}
         run: |
           python ai_reviewer.py
