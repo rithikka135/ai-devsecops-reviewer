@@ -31,7 +31,7 @@ jobs:
           cat diff.txt >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
 
-     - name: Run AI Reviewer Script
+      - name: Run AI Reviewer Script
         env:
           AI_API_KEY: ${{ secrets.devops }}   <--- UPDATED HERE
           CODE_DIFF: ${{ env.DIFF_CONTENT }}
