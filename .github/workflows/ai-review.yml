@@ -31,9 +31,8 @@ jobs:
           cat diff.txt >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
 
-      - name: Run AI Reviewer Script
-        env:
-          AI_API_KEY: ${{ secrets.DEVOPS }}   <--- UPDATED HERE
-          CODE_DIFF: ${{ env.DIFF_CONTENT }}
-        run: |
-          python ai_reviewer.py
+      - name: Debug API Key
+  env:
+    AI_API_KEY: ${{ secrets.DEVOPS }}
+  run: |
+    python -c "import os; k=os.getenv('AI_API_KEY'); print('Exists:', k is not None); print('Length:', len(k) if k else 0); print('Prefix:', k[:4] if k else 'None')"
