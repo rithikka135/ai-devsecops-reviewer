@@ -1,0 +1,39 @@
+name: AI Code Reviewer
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  ai_review_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # Fetches recent commit history for diffing
+
+      - name: Set up Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install openai requests
+
+      - name: Capture Git Diff
+        id: git_diff
+        run: |
+          # Grabs the code changes from the pull request commit
+          git diff HEAD~1 HEAD > diff.txt
+          echo "DIFF_CONTENT<<EOF" >> $GITHUB_ENV
+          cat diff.txt >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: Run AI Reviewer Script
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          CODE_DIFF: ${{ env.DIFF_CONTENT }}
+        run: |
+          python ai_reviewer.py
